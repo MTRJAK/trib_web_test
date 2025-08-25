@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>브랜드 스토리텔링 & 쇼핑몰 데모</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 간단한 스크롤 애니메이션 */
+    .reveal {opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease;}
+    .reveal.on {opacity: 1; transform: translateY(0);}    
+    /* 스토리 진행 바 */
+    #storyProgress {transition: width .25s ease;}
+    /* 부드러운 스크롤 */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="text-gray-800 bg-white">
+  <!-- 상단 공용 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500"></div>
+        <span class="font-bold tracking-tight">MyBrand</span>
+      </div>
+      <nav class="flex items-center gap-1 text-sm">
+        <button data-view="story" class="view-tab px-3 py-2 rounded-lg hover:bg-gray-100 font-medium">브랜드 스토리</button>
+        <button data-view="shop" class="view-tab px-3 py-2 rounded-lg hover:bg-gray-100 font-medium">깔끔 쇼핑몰</button>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-gray-100">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 스토리텔링 뷰 -->
+  <main id="story" class="view max-w-[100vw] overflow-x-hidden">
+    <!-- 진행 바 -->
+    <div class="fixed top-[52px] left-0 right-0 z-40 h-1 bg-gray-200">
+      <div id="storyProgress" class="h-1 bg-gradient-to-r from-blue-600 to-indigo-500 w-0"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="relative h-[90vh] grid place-items-center bg-[url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center">
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="relative text-center text-white px-6">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">일상의 기준을 다시 디자인하다</h1>
+        <p class="text-lg md:text-2xl opacity-90 mb-8">심플함, 내구성, 그리고 배려의 디테일</p>
+        <a href="#chap1" class="inline-block bg-white text-gray-900 px-6 py-3 rounded-xl shadow hover:shadow-md">지금 만나보기</a>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="chap1" class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6 reveal">
+        <img src="https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?q=80&w=1200&auto=format&fit=crop" alt="장인정신" class="rounded-3xl shadow-lg"/>
+      </div>
+      <div class="md:col-span-6 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-5">CHAPTER 01. 본질에 집중한 디자인</h2>
+        <p class="leading-relaxed text-gray-600 mb-6">불필요한 요소를 덜어내고 사용자의 여정을 세심하게 설계했습니다. 당신의 하루가 더 편안해지는 이유입니다.</p>
+        <ul class="space-y-2 text-gray-700">
+          <li>• 미니멀한 형태, 직관적 조작</li>
+          <li>• 생활 방수 & 뛰어난 내구성</li>
+          <li>• 재활용 소재 사용</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chapter 2: 반전 레이아웃 -->
+    <section class="bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-6 md:order-2 reveal">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1200&auto=format&fit=crop" alt="사용성 테스트" class="rounded-3xl shadow-lg"/>
+        </div>
+        <div class="md:col-span-6 md:order-1 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold mb-5">CHAPTER 02. 디테일이 완성하는 경험</h2>
+          <p class="leading-relaxed text-gray-600 mb-6">수백 번의 사용자 테스트를 거쳐 작은 불편도 줄였습니다. 손에 닿는 감촉부터 버튼의 클릭감까지, 모든 것이 이유 있습니다.</p>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 bg-white rounded-2xl shadow">경량 설계 15% 개선</div>
+            <div class="p-4 bg-white rounded-2xl shadow">충격 저항 2m 낙하</div>
+            <div class="p-4 bg-white rounded-2xl shadow">무소음 힌지 구조</div>
+            <div class="p-4 bg-white rounded-2xl shadow">친환경 포장재</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: 전체 폭 비주얼 -->
+    <section class="relative">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1800&auto=format&fit=crop" class="w-full max-h-[70vh] object-cover" alt="라이프스타일"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-center text-white px-6 reveal">
+        <h3 class="text-3xl md:text-4xl font-bold mb-3">CHAPTER 03. 당신의 라이프스타일을 닮다</h3>
+        <p class="opacity-90 max-w-3xl">도심, 여행, 업무 어디에서든 자연스럽게 어울립니다. 우리는 제품이 당신의 시간을 존중하길 바랍니다.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-5xl mx-auto px-6 py-24 text-center reveal">
+      <h4 class="text-2xl md:text-3xl font-bold mb-4">지금, 더 나은 일상을 시작해보세요</h4>
+      <p class="text-gray-600 mb-8">첫 구매 고객에게 한정 컬러 옵션을 제공합니다.</p>
+      <button data-view="shop" class="inline-block bg-white text-gray-900 px-6 py-3 rounded-xl shadow hover:shadow-md">제품 보러가기</button>
+    </section>
+  </main>
+
+  <!-- 쇼핑몰 뷰 -->
+  <main id="shop" class="view hidden">
+    <!-- 히어로 미니 -->
+    <section class="max-w-7xl mx-auto px-6 pt-10">
+      <div class="rounded-3xl p-8 md:p-12 bg-gradient-to-tr from-gray-900 to-gray-700 text-white">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-2">신제품 컬렉션</h2>
+        <p class="opacity-90">심플한 카드형 레이아웃과 반응형 그리드</p>
+      </div>
+    </section>
+
+    <!-- 필터 바 -->
+    <section class="max-w-7xl mx-auto px-6">
+      <div class="mt-6 mb-2 flex flex-wrap items-center gap-2">
+        <input id="search" class="w-full md:w-72 px-4 py-2 rounded-xl border outline-none" placeholder="검색: 이름, 태그" />
+        <select id="category" class="px-4 py-2 rounded-xl border">
+          <option value="all">전체 카테고리</option>
+          <option value="wearable">웨어러블</option>
+          <option value="home">홈</option>
+          <option value="travel">트래블</option>
+        </select>
+        <select id="sort" class="px-4 py-2 rounded-xl border">
+          <option value="popular">인기순</option>
+          <option value="priceAsc">가격↑</option>
+          <option value="priceDesc">가격↓</option>
+          <option value="new">신상품</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 상품 그리드 -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+      <div id="grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mt-4"></div>
+    </section>
+  </main>
+
+  <!-- 공용 푸터 -->
+  <footer id="contact" class="border-t bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <h5 class="font-bold mb-2">MyBrand</h5>
+        <p class="text-sm text-gray-600">© 2025 MyBrand. All rights reserved.</p>
+      </div>
+      <div>
+        <h6 class="font-semibold mb-2">고객센터</h6>
+        <p class="text-sm text-gray-600">평일 10:00–18:00 (점심 12:30–13:30)</p>
+        <p class="text-sm text-gray-600">E. support@mybrand.co</p>
+      </div>
+      <div>
+        <h6 class="font-semibold mb-2">바로가기</h6>
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li><a href="#story" class="hover:underline">브랜드 스토리</a></li>
+          <li><a href="#shop" class="hover:underline">제품 보기</a></li>
+          <li><a href="#" class="hover:underline">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // 탭 전환 (네비게이션 버튼 + CTA 버튼 모두 잡기)
+  const tabs = document.querySelectorAll('[data-view]');
+  const views = { story: document.getElementById('story'), shop: document.getElementById('shop') };
+
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    const v = btn.dataset.view;
+    Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== v));
+
+    // 네비게이션 버튼 UI만 강조
+    document.querySelectorAll('.view-tab').forEach(b => b.classList.remove('bg-gray-900','text-white'));
+    if (btn.classList.contains('view-tab')) {
+      btn.classList.add('bg-gray-900','text-white');
+    }
+
+    // 전환 시 맨 위로 이동
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  // 초기 탭 강조
+  document.querySelector('[data-view="story"]').classList.add('bg-gray-900','text-white');
+
+  // 스토리: 스크롤 진행 바
+  const story = document.getElementById('story');
+  const progress = document.getElementById('storyProgress');
+  function updateProgress(){
+    const rect = story.getBoundingClientRect();
+    const total = story.scrollHeight - window.innerHeight;
+    const scrolled = Math.min(Math.max(window.scrollY, 0), total);
+    const ratio = total > 0 ? (scrolled / total) : 0;
+    progress.style.width = (ratio * 100) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // 리빌 애니메이션
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} 
+    })
+  }, {threshold: 0.18});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  // ----- 쇼핑몰 더미 데이터 -----
+  const products = [
+    {id:1, name:'Everyday Pack', price:89000, cat:'travel', tags:['가벼움','발수'], img:'https://images.unsplash.com/photo-1514477917009-389c76a86b68?q=80&w=1200&auto=format&fit=crop', popular:95, created:'2025-07-01'},
+    {id:2, name:'Calm Mug', price:19000, cat:'home', tags:['세라믹','보온'], img:'https://images.unsplash.com/photo-1497997451089-0c09a0c88bdb?q=80&w=1200&auto=format&fit=crop', popular:78, created:'2025-06-14'},
+    {id:3, name:'Focus Earbuds', price:129000, cat:'wearable', tags:['노이즈캔슬','경량'], img:'https://images.unsplash.com/photo-1518441902110-2668b1258fd6?q=80&w=1200&auto=format&fit=crop', popular:99, created:'2025-08-10'},
+    {id:4, name:'Home Diffuser', price:29000, cat:'home', tags:['아로마','리필'], img:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop', popular:61, created:'2025-04-03'},
+    {id:5, name:'City Bottle', price:24000, cat:'travel', tags:['보냉','경량'], img:'https://images.unsplash.com/photo-1559697242-3ea7a93d4f80?q=80&w=1200&auto=format&fit=crop', popular:84, created:'2025-03-22'},
+    {id:6, name:'Balance Watch', price:199000, cat:'wearable', tags:['저전력','방수'], img:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=1200&auto=format&fit=crop', popular:72, created:'2025-05-30'},
+    {id:7, name:'Soft Blanket', price:39000, cat:'home', tags:['부드러움','사계절'], img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1200&auto=format&fit=crop', popular:58, created:'2025-02-12'},
+    {id:8, name:'Mini Pouch', price:15000, cat:'travel', tags:['정리','내구'], img:'https://images.unsplash.com/photo-1506630448388-813f4c0b4dfe?q=80&w=1200&auto=format&fit=crop', popular:65, created:'2025-08-18'}
+  ];
+
+  const grid = document.getElementById('grid');
+  const elSearch = document.getElementById('search');
+  const elCategory = document.getElementById('category');
+  const elSort = document.getElementById('sort');
+
+  function formatKRW(n){ return n.toLocaleString('ko-KR') + '원'; }
+
+  function card(p){
+    return `
+      <article class="group bg-white border rounded-2xl overflow-hidden hover:shadow-md transition">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition"/>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold mb-1 line-clamp-1">${p.name}</h3>
+          <p class="text-sm text-gray-500 mb-2">${p.cat}</p>
+          <div class="flex flex-wrap gap-1 mb-3">${p.tags.map(t=>`<span class='text-xs px-2 py-1 bg-gray-100 rounded-full'>${t}</span>`).join('')}</div>
+          <div class="flex items-center justify-between">
+            <span class="font-bold">${formatKRW(p.price)}</span>
+            <button class="px-3 py-1.5 text-sm bg-gray-900 text-white rounded-lg hover:bg-black">담기</button>
+          </div>
+        </div>
+      </article>`
+  }
+
+  function render(){
+    const q = (elSearch.value||'').toLowerCase();
+    const c = elCategory.value;
+    const s = elSort.value;
+    let list = products.filter(p =>
+      (c === 'all' || p.cat === c) &&
+      (p.name.toLowerCase().includes(q) || p.tags.some(t=>t.toLowerCase().includes(q)))
+    );
+    if (s === 'popular') list.sort((a,b)=> b.popular - a.popular);
+    if (s === 'priceAsc') list.sort((a,b)=> a.price - b.price);
+    if (s === 'priceDesc') list.sort((a,b)=> b.price - a.price);
+    if (s === 'new') list.sort((a,b)=> new Date(b.created) - new Date(a.created));
+
+    grid.innerHTML = list.map(card).join('');
+  }
+
+  elSearch.addEventListener('input', render);
+  elCategory.addEventListener('change', render);
+  elSort.addEventListener('change', render);
+  render();
+</script>
+
+</body>
+</html>
